@@ -5,6 +5,8 @@ personas de tu casa** y te avisa por Telegram, por Home Assistant o en el propio
 reconocimiento ocurre dentro del teléfono, sin internet ni servicios en la nube.
 
 > Esta página explica cómo instalarla y usarla. No hace falta el código fuente.
+> Para más detalle (un teléfono en otro lugar por VPN, y automatizar cerraduras o alarmas con
+> webhooks) está el **[manual de uso](MANUAL.md)**.
 
 ## Antes de instalar
 
