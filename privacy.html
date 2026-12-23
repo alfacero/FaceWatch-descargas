@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FaceWatch privacy policy</title>
+<style>:root{color-scheme:light dark}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.55;max-width:46rem;margin:0 auto;padding:1.5rem 1.1rem 3rem;color:#1d1f23;background:#fff}
+h1{font-size:1.7rem;margin:.2rem 0 1rem}
+h2{font-size:1.2rem;margin:2rem 0 .5rem;padding-top:.6rem;border-top:1px solid #e3e5e8}
+li{margin:.3rem 0}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.92em;background:#f1f2f4;padding:.05rem .3rem;border-radius:4px}
+a{color:#0b57d0;overflow-wrap:anywhere}
+@media (prefers-color-scheme:dark){body{color:#e4e6ea;background:#15171a}h2{border-top-color:#2c2f34}code{background:#24272c}a{color:#8ab4f8}}</style>
+</head>
+<body>
+<main>
+<h1>FaceWatch privacy policy</h1>
+<p>Last updated: 2026-12-23</p>
+<p>FaceWatch turns an Android phone into a camera that recognizes the faces of people you register. This policy explains what the app processes, what it stores, what can leave the phone and for how long data is kept. It explains in more detail the privacy notice shown inside the app before you register the first face. You can read that notice again in the app under Settings → Privacy.</p>
+<p>FaceWatch is published by Pablo Harguindey. Contact: <a href="mailto:facewatch.reuse525@aleeas.com">facewatch.reuse525@aleeas.com</a>.</p>
+<h2>Summary</h2>
+<ul><li>Face recognition and the liveness check run <strong>on the phone</strong>. FaceWatch has no servers and the developer receives <strong>no data</strong> from the app.</li><li>Face <strong>photos are never stored</strong>. For each registered person the app keeps a numeric face template (an embedding), in an encrypted database.</li><li>While it is monitoring, the phone serves its live camera video <strong>on your home network</strong>, protected by a token.</li><li>Data leaves the phone <strong>only to destinations you configure</strong>: Telegram alert photos, events to a webhook (for example Home Assistant) and sync with your other FaceWatch phones on your local network.</li><li>There are <strong>no analytics and no telemetry</strong>.</li></ul>
+<h2>What the app processes</h2>
+<p>FaceWatch uses the camera to see faces and recognize the people you register. Camera images are processed in memory on the phone: face detection, person detection, liveness check (whether a face is real or a photo) and recognition. Nothing is sent to any FaceWatch server; there is none.</p>
+<h2>What the app stores, and where</h2>
+<p>All of this stays on the phone:</p>
+<ul><li><strong>Registered people:</strong> a name (label) you choose, optional tags, and one or more numeric face templates. A template is a list of numbers produced by a face recognition model (SFace). It is not a photo, and a photo cannot be rebuilt from it. The photo of the person is never stored.</li><li><strong>Recognition history:</strong> who was recognized, when, and with what confidence (similarity and liveness scores). No images.</li><li><strong>Telegram alert photos waiting to be sent</strong>, if you turned on Telegram alerts with photos.</li><li><strong>Settings</strong>, including the Telegram, webhook and sync settings you enter.</li></ul>
+<p>The database is encrypted (SQLCipher). Its key is random and is itself encrypted with a key held by the Android Keystore, which never leaves the phone's secure hardware. Secrets you enter (Telegram token, webhook secret, sync password key) are also stored encrypted with the Android Keystore.</p>
+<p>The app's data is excluded from Android cloud backup and from device-to-device transfer.</p>
+<p>The registered people can also be on your other phones in the same sync group, inside your local network (see below).</p>
+<h2>Live video on your home network</h2>
+<p>While it is monitoring, the phone serves the camera's live video on your home network:</p>
+<ul><li><strong>MJPEG over HTTP</strong> is always on while monitoring.</li><li><strong>RTSP (H.264)</strong> is on by default and can be turned off in Settings.</li><li><strong>A still image and the phone's status</strong>, from the same HTTP server as MJPEG and on whenever monitoring is: <code>/snapshot.jpg</code> returns one current picture from the camera, and <code>/info</code> returns the app version, the camera name, whether it is monitoring, which camera is in use, the battery level and charging state, whether the alarm is sounding and the "record clips" setting.</li></ul>
+<p>All of them are protected by a token (an access key). Anyone who has the video address <strong>and</strong> its token can watch it live, for example with Home Assistant or a web browser. The video is not encrypted on the local network (plain HTTP/RTSP), so only use FaceWatch on a network you trust and do not share the token. FaceWatch does not send this video to the Internet by itself. The video may include the date and time drawn on the image.</p>
+<h2>What can leave the phone, and only if you configure it</h2>
+<ol><li><strong>Telegram alerts.</strong> If you enter your own Telegram bot and chat, FaceWatch sends alert messages to that chat through Telegram's servers over HTTPS. A message can contain the name of the recognized person, the camera name, the time, the confidence scores, the local address of the phone's video (without the token) and, if you turn it on, a photo from the camera. Telegram's own privacy policy applies to what Telegram receives (<a href="https://telegram.org/privacy">https://telegram.org/privacy</a>).</li><li><strong>Webhook events.</strong> If you enter a webhook address (for example your Home Assistant), FaceWatch sends events to it: a person was recognized, an unknown face or a person was seen, monitoring started or stopped, access was granted or denied, and periodic device status. Events can include the person's name, id and tags (the current version sends the tag list empty), confidence scores, the phone's name, a random identifier the app creates for the phone, the phone's local IP address, its battery level and the address of its local video (without the token). If you set a webhook secret, events are signed with it. Addresses on the Internet must use HTTPS; unencrypted HTTP is accepted only for addresses on your local network.</li><li><strong>Sync between your own phones.</strong> If you set up a sync group with a password, your FaceWatch phones on the same local network exchange the registered people (names, tags and face templates, never photos). This traffic is encrypted end to end with a key derived from the group password (AES-256-GCM). Phones find each other with mDNS on the local network.</li></ol>
+<p>The <strong>"Record clips"</strong> option does not record video on the phone. It only adds a flag to the webhook events asking Home Assistant to record; Home Assistant does the recording.</p>
+<p>You can also export registered people to an encrypted file, protected with a password you choose, to import them on another phone. The app only writes the file where you choose to save it.</p>
+<h2>Access control (optional)</h2>
+<p>If you turn on access control, FaceWatch asks the person in front of the camera to turn their head, speaks names and messages aloud with the phone's text-to-speech, and sends an <code>access.granted</code> or <code>access.denied</code> event to your webhook. It does not store any image for this.</p>
+<h2>How long data is kept</h2>
+<ul><li>Recognition history: <strong>30 days</strong>, then it is deleted automatically.</li><li>Telegram alert photos stored on the phone: <strong>2 days</strong> at most. A photo is deleted once it is sent; photos that could not be sent are deleted after 2 days.</li><li>Removal records: <strong>90 days</strong>. When you remove a person, their name and face templates are deleted at once; the app keeps only a removal record (the person's internal id and the date) for 90 days, so that your other synced phones also remove the person.</li><li>Registered people and settings: until you delete them or uninstall the app.</li></ul>
+<p>Data you configured to leave the phone (Telegram messages, webhook events) is kept by those services under your control; FaceWatch cannot delete it there.</p>
+<h2>How to delete your data</h2>
+<ul><li>Delete a person in the app (People screen). Their templates are deleted at once; the removal record is deleted after 90 days.</li><li>Clear the app's storage in Android Settings, or uninstall the app: this deletes everything FaceWatch stored on the phone.</li><li>Delete Telegram messages in Telegram and webhook data in your own system (for example Home Assistant).</li></ul>
+<p>The developer holds no copy of your data, so there is nothing to request from the developer. If you have questions, write to <a href="mailto:facewatch.reuse525@aleeas.com">facewatch.reuse525@aleeas.com</a>.</p>
+<h2>Consent of the people you register</h2>
+<p>Register only people who agree to it. In some places, recording or recognizing other people requires their consent or that you inform them. That is your responsibility as the user of the app.</p>
+<h2>No analytics, no ads, no telemetry</h2>
+<p>FaceWatch has no analytics, no ads, no crash reporting service and does not send usage data. The telemetry of the libraries it uses is disabled:</p>
+<ul><li><strong>ONNX Runtime:</strong> its telemetry starter is removed from the app, and the app turns its telemetry off in code.</li><li><strong>MediaPipe:</strong> the component that would upload its usage statistics is removed from the app, so these statistics are never stored or sent.</li></ul>
+<p>FaceWatch does not request the microphone permission and does not record audio.</p>
+<h2>Permissions</h2>
+<ul><li><strong>Camera:</strong> to see and recognize faces.</li><li><strong>Notifications:</strong> to show that monitoring is running and to alert you of problems.</li><li><strong>Internet, network state and Wi-Fi state, local network:</strong> to serve the video on your home network, sync with your phones and send the Telegram and webhook alerts you configure.</li><li><strong>Foreground service (camera):</strong> to keep monitoring while the screen is off.</li><li><strong>Run at startup, keep awake, ignore battery optimizations:</strong> so that monitoring keeps running for days and you are told when it stopped.</li><li><strong>Display over other apps:</strong> only to bring the monitoring screen back after a restart or update, and to light up the screen for the front camera during access control.</li></ul>
+<h2>Children</h2>
+<p>FaceWatch is not designed for children and is intended for adults.</p>
+<h2>Changes to this policy</h2>
+<p>If this policy changes, the new version is published at this address with a new date. If the change is significant, the app shows the privacy notice again and asks you to accept it.</p>
+<h2>Contact</h2>
+<p>Pablo Harguindey, <a href="mailto:facewatch.reuse525@aleeas.com">facewatch.reuse525@aleeas.com</a>.</p>
+<h2>References</h2>
+<ul><li>Telegram privacy policy: <a href="https://telegram.org/privacy">https://telegram.org/privacy</a></li><li>Google Play Data safety definitions used in this policy: <a href="https://support.google.com/googleplay/android-developer/answer/10787469">https://support.google.com/googleplay/android-developer/answer/10787469</a></li></ul>
+</main>
+</body>
+</html>
