@@ -7,6 +7,8 @@ reconocimiento ocurre dentro del teléfono, sin internet ni servicios en la nube
 > Esta página explica cómo instalarla y usarla. No hace falta el código fuente.
 > Para más detalle (un teléfono en otro lugar por VPN, y automatizar cerraduras o alarmas con
 > webhooks) está el **[manual de uso](MANUAL.md)**.
+>
+> Para ver todos tus teléfonos en Home Assistant: **[guía de Home Assistant](HOME-ASSISTANT.md)**.
 
 ## Antes de instalar
 
@@ -50,10 +52,10 @@ seguridad profesional: puede no reconocer a alguien o confundir a dos personas.
 2. Acepta los permisos: **cámara**, **notificaciones** y, en Android 17 o más nuevo,
    **dispositivos cercanos / red local** (sin él no funcionan el vídeo en la red ni la
    sincronización).
-3. En **Ajustes → Optimización de batería**, permite que FaceWatch funcione sin restricciones. Si
+3. En **Ajustes → Avanzado → Optimización de batería**, permite que FaceWatch funcione sin restricciones. Si
    no, Android puede detenerla al cabo de unas horas.
 
-La pantalla principal muestra arriba si está vigilando. **Ajustes → Estado del sistema** revisa
+La pantalla principal muestra arriba si está vigilando. **Ajustes → Avanzado → Estado del sistema** revisa
 permisos, temperatura, batería y red, y dice qué falta.
 
 ## 3. Registrar personas
@@ -70,14 +72,14 @@ Consejos:
 
 ## 4. Recibir avisos
 
-En **Avisos** eliges **qué** avisar (persona reconocida, cara desconocida, persona sin cara) y
-**por dónde**:
+En **Ajustes → Avisos** eliges **qué** avisar (persona reconocida, cara desconocida, persona sin cara).
+**Por dónde** llegan se configura en sus propias filas de Ajustes:
 
 **Telegram (recomendado):**
 1. En Telegram, habla con **@BotFather**, escribe `/newbot` y sigue los pasos. Te dará un **token**
    (algo como `123456789:ABC…`).
 2. En Telegram, abre el chat con tu bot nuevo y envíale cualquier mensaje (por ejemplo «hola»).
-3. En FaceWatch, **Avisos → Telegram**: pega el token y pulsa **Vincular con mi chat**. Si te dice
+3. En FaceWatch, **Ajustes → Telegram**: pega el token y pulsa **Vincular con mi chat**. Si te dice
    que le escribas al bot, hazlo y vuelve a pulsarlo.
 4. Pulsa **Enviar prueba a Telegram**.
 
@@ -98,6 +100,27 @@ nombre.
 - **Modo vigilancia** pone la pantalla negra con el brillo al mínimo. Tócala para ver los botones.
 - Déjalo **enchufado**. Si el teléfono se calienta demasiado, FaceWatch baja el ritmo sola.
 
+## Control de acceso por voz (opcional)
+
+La cámara puede hablar a quien se acerca, pedirle que gire la cabeza y, si es una persona
+autorizada, decir «acceso permitido» y avisar a otro aparato (una cerradura, por ejemplo). Cómo
+funciona y sus límites están en el [manual, sección 3](MANUAL.md#3-control-de-acceso). Para
+dejarlo listo:
+
+1. **Voz en español en el teléfono.** Hace falta una voz **local** (que funcione sin internet):
+   en Android, **Ajustes → Texto a voz** (a veces dentro de «Idioma y entrada»), elige el idioma
+   español y descarga su voz. Si no hay voz, FaceWatch no deja encender el modo.
+2. **Encenderlo:** en FaceWatch, **Ajustes → Control de acceso**: enciende el interruptor y marca en
+   «Personas autorizadas» quién puede entrar. En **Ajustes → Voz** eliges la voz, la velocidad y el
+   volumen, y pulsas «Probar la voz».
+3. **Con la cámara frontal** la luz es la pantalla, que se pone en blanco. Para que se encienda
+   aunque esté apagada o bloqueada hacen falta permisos: en **Ajustes de Android → Aplicaciones →
+   FaceWatch → Otros permisos** activa **«Mostrar sobre otras apps»** y, en Xiaomi/MIUI, también
+   **«Mostrar ventanas emergentes mientras se ejecuta en segundo plano»** y **«Mostrar en pantalla de
+   bloqueo»**. Con la cámara trasera la luz es la linterna y no hace falta nada.
+4. En Xiaomi/MIUI **esos permisos se quitan en cada actualización:** vuelve a mirarlos.
+5. Deja activada la **Orientación automática** (Ajustes → Cámara); si la cambias a mano, se desactiva.
+
 ## Actualizaciones
 
 FaceWatch busca una versión nueva cada hora y la instala sola. La primera vez Android pide permiso
@@ -113,31 +136,30 @@ En **Ajustes → Vídeo en la red de casa** está la dirección del teléfono y 
 - en un navegador: `http://IP:8080/?token=CÓDIGO`;
 - en VLC o un grabador (NVR): `rtsp://fw:CÓDIGO@IP:8554/live` (activar antes **Vídeo RTSP**).
 
-El enlace lleva el **código de acceso**: no lo compartas. Sólo funciona dentro de tu red; el vídeo
+Los avisos de Telegram traen su propio enlace: abre la cámara al tocarlo, sirve **una hora** y sólo
+deja ver. Cuando caduca, la página pide que pegues un enlace copiado, una sola vez por navegador.
+
+El enlace copiado lleva el **código de acceso**: no lo compartas. Sólo funciona dentro de tu red; el vídeo
 no está cifrado, así que no abras puertos del router hacia el teléfono. Para verlo desde fuera, usa
 una VPN (WireGuard, Tailscale…) o Home Assistant.
 
 ## Home Assistant (opcional)
 
-- **Vídeo:** integración **Generic Camera**, con *Stream source* = el enlace RTSP, *Still image URL*
-  = el enlace de la captura, y transporte RTSP **TCP**.
-- **Avisos:** crea una automatización con disparador **Webhook** y pon su dirección en FaceWatch,
-  **Avisos → Ajustes avanzados → Webhook**. Mejor con el **nombre** del ordenador de Home Assistant
-  en vez de su IP: `http://NOMBRE-DEL-PC.local:8123/api/webhook/<id>`. El teléfono lo busca solo en
-  la Wi-Fi aunque cambie la IP. Pulsa **Probar webhook**.
-- Cada aviso trae la IP actual del teléfono (`device.ip`), por si quieres que Home Assistant la siga.
+Los teléfonos **aparecen solos** en un panel de Home Assistant, con el vídeo y los botones. Se instala un
+complemento una vez y en cada teléfono sólo hay que responder **«Sí»**:
+**[guía de Home Assistant, paso a paso](HOME-ASSISTANT.md)**.
 
 ## Si algo no va
 
-- **Dejó de vigilar:** abre FaceWatch y mira **Ajustes → Estado del sistema**; casi siempre es la
+- **Dejó de vigilar:** abre FaceWatch y mira **Ajustes → Avanzado → Estado del sistema**; casi siempre es la
   optimización de batería o un permiso.
 - **No llegan los avisos de Telegram:** «Enviar prueba a Telegram». Si falla, vuelve a vincular.
 - **No reconoce a alguien:** vuelve a registrarlo con la luz del lugar. El umbral se ajusta en
-  **Avisos → Ajustes avanzados**.
+  **Ajustes → Reconocimiento**.
 - **No se ve el vídeo:** el teléfono y el otro equipo deben estar en la misma Wi-Fi, y FaceWatch
   vigilando.
 
 ## Licencias
 
 FaceWatch usa modelos y bibliotecas de terceros (MediaPipe, ONNX Runtime, SQLCipher y otros). Sus
-licencias completas están en la app: **Ajustes → Licencias y condiciones**.
+licencias completas están en la app: **Ajustes → Avanzado → Licencias y condiciones**.

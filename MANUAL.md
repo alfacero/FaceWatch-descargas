@@ -1,20 +1,22 @@
 # FaceWatch: manual de uso
 
 Este manual explica qué hace cada parte de FaceWatch y cómo sacarle partido. Para instalarla desde
-cero está la [guía de instalación](README.md). Aquí se cuenta además cómo vigilar con un
+cero está la [guía de instalación](README.md), y para juntar los teléfonos en Home
+Assistant, la [guía de Home Assistant](HOME-ASSISTANT.md). Aquí se cuenta además cómo vigilar con un
 teléfono **en otro lugar** (otra casa, un local) usando una VPN, y cómo usar los **webhooks** para
 que FaceWatch active otras cosas: una cerradura, una alarma, luces.
 
 **Índice:**
 [1. Qué es](#1-qué-es-y-cómo-se-organiza) ·
 [2. Uso diario](#2-uso-diario) ·
-[3. Ver y controlar el teléfono](#3-ver-y-controlar-el-teléfono-desde-la-red) ·
-[4. Un teléfono remoto por VPN](#4-un-teléfono-en-otro-lugar-conectado-por-vpn) ·
-[5. Webhooks](#5-webhooks-qué-son-y-para-qué-sirven) ·
-[6. Ejemplo: cerradura electrónica](#6-ejemplo-una-cerradura-electrónica-con-un-microcontrolador) ·
-[7. Ejemplo: alarma de presencia](#7-ejemplo-una-alarma-que-salta-con-presencia) ·
-[8. Otras ideas](#8-otras-automatizaciones) ·
-[9. Problemas](#9-problemas-frecuentes)
+[3. Control de acceso](#3-control-de-acceso) ·
+[4. Ver y controlar el teléfono](#4-ver-y-controlar-el-teléfono-desde-la-red) ·
+[5. Un teléfono remoto por VPN](#5-un-teléfono-en-otro-lugar-conectado-por-vpn) ·
+[6. Webhooks](#6-webhooks-qué-son-y-para-qué-sirven) ·
+[7. Ejemplo: cerradura electrónica](#7-ejemplo-una-cerradura-electrónica-con-un-microcontrolador) ·
+[8. Ejemplo: alarma de presencia](#8-ejemplo-una-alarma-que-salta-con-presencia) ·
+[9. Otras ideas](#9-otras-automatizaciones) ·
+[10. Problemas](#10-problemas-frecuentes)
 
 ---
 
@@ -33,6 +35,8 @@ Qué puede avisar:
 - **Persona reconocida:** alguien registrado, con su nombre, la similitud y la prueba de vida.
 - **Cara no reconocida** (opcional): una cara que no es de nadie registrado.
 - **Persona sin cara** (opcional): alguien de espaldas, tapado o lejos, detectado por la silueta.
+- **Control de acceso** (opcional): guía con voz y luz a quien se acerca, le pide girar la cabeza y
+  avisa si es una persona autorizada (sección 3).
 - **Estado del teléfono:** vigilancia parada o reanudada, cámara sin imagen, cargador
   desconectado, calor, cambio de IP y un latido periódico que dice «sigo aquí».
 
@@ -42,14 +46,18 @@ Qué puede avisar:
 
 ### Pantallas
 
-- **Inicio:** dice si está vigilando y tiene **Iniciar / Detener vigilancia** y el **Modo
-  vigilancia** (pantalla negra con brillo mínimo; al tocarla aparecen los botones).
+- **Inicio:** dice si está vigilando, tiene **Iniciar / Detener vigilancia** y da acceso a
+  **Personas**, **Historial** (reconocimientos de 30 días), **Modo vigilancia** (pantalla negra con
+  brillo mínimo; al tocarla aparecen los botones) y **Ajustes**.
 - **Personas:** registrar (hasta 10), dar de baja, exportar e importar un archivo cifrado y la
   sincronización por Wi-Fi entre teléfonos.
-- **Avisos:** qué avisar, por dónde (teléfono, Telegram, webhook), el nombre de la cámara, el
-  **Historial de reconocimientos** (30 días) y los ajustes avanzados (umbrales, latido, webhook).
-- **Ajustes:** vídeo en la red, pantalla de inicio, apariencia, **Estado del sistema** (permisos,
-  batería, temperatura, red, último webhook) y **Licencias y condiciones**.
+- **Ajustes:** una lista de temas; cada uno dice cómo está configurado y abre su página.
+  - **Alertas:** Avisos (qué avisar y el nombre de la cámara), Telegram, Webhook (en **Más
+    opciones**: secreto, latido y Home Assistant), Control de acceso, Voz (en **Lo que dice**: las
+    frases) y Reconocimiento (umbrales).
+  - **Teléfono:** Idioma, Cámara, Vídeo en la red de casa, Apariencia, Pantalla de inicio,
+    Actualizaciones (no en la versión de Google Play), Privacidad y Avanzado (**Estado del sistema**,
+    batería y **Licencias y condiciones**).
 
 ### Registrar bien a una persona
 
@@ -69,12 +77,12 @@ otro (2). El giro es parte de la prueba de vida: una foto no cambia de ángulo.
 - **Umbral de vida** (0,70 por defecto): una cara real da 0,95–1,00 y una foto en una pantalla
   menos de 0,35.
 - Tras avisar de alguien, no vuelve a avisar de esa persona durante el *cooldown* (60 s).
-- Para calibrar: **Ajustes → Mostrar caras en el vídeo** dibuja encima de cada cara su similitud
+- Para calibrar: **Ajustes → Avanzado → Mostrar caras en el vídeo** dibuja encima de cada cara su similitud
   y su vida. Apunta los valores de los tuyos y de algún desconocido y pon el umbral entre ambos.
 
 > **Límite honesto:** con una cámara normal FaceWatch distingue una cara de una foto impresa o de una
 > pantalla, pero no de una máscara buena ni de un vídeo de mucha calidad. Tenlo presente antes de
-> que abra una puerta (ver [sección 6](#6-ejemplo-una-cerradura-electrónica-con-un-microcontrolador)).
+> que abra una puerta (ver [sección 7](#7-ejemplo-una-cerradura-electrónica-con-un-microcontrolador)).
 
 ### Dejarla vigilando semanas
 
@@ -88,7 +96,141 @@ otro (2). El giro es parte de la prueba de vida: una foto no cambia de ángulo.
 
 ---
 
-## 3. Ver y controlar el teléfono desde la red
+## 3. Control de acceso
+
+FaceWatch puede **guiar con la voz** a quien se acerca a la cámara, pedirle que **gire la cabeza**
+y, si es una persona autorizada, decir «Hola Ana, acceso permitido» y avisar a otro aparato (por
+ejemplo, una cerradura) por el webhook. Es opcional y viene apagado.
+
+### Cómo se activa
+
+1. **Ajustes → Control de acceso:** enciende «Control de acceso por voz, luz y giro de cabeza». Si falta
+   algo (la voz en español o el modelo de prueba de vida) el interruptor no se deja encender y un
+   texto en rojo dice qué.
+2. En **Personas autorizadas** marca quién puede entrar (sólo salen las personas ya registradas).
+3. En **Exigencia del turno** puedes poner un umbral de parecido y una prueba de vida mínima
+   propios para el acceso. Vacío = los de la página Reconocimiento. Nunca pueden ser más bajos que
+   esos: la app no deja guardar uno más bajo. Cada «Acceso permitido» de Telegram dice el parecido y
+   la vida que sacó la persona («parecido 0,52 · vida 0,97»): úsalos para elegir.
+4. **Ajustes → Voz:** elige la voz (Android no dice si es de hombre o de mujer: prueba), la
+   velocidad (60–140 %, de serie 90 %) y el volumen (10–200 %; por encima de 100 % el teléfono ya
+   está al máximo y la voz se amplifica, y puede sonar algo distorsionada). Pulsa **Probar la
+   voz**. En **Lo que dice** puedes cambiar las 9 frases; `{nombre}` se cambia por el nombre de la
+   persona. **Restaurar los textos** devuelve las de siempre.
+5. Sin webhook configurado el control de acceso funciona igual, pero no avisa a nadie.
+
+Hace falta que la vigilancia esté en marcha.
+
+### Cómo es un turno
+
+1. **Alguien se acerca.** Una cara desconocida (o una persona sin cara reconocible) empieza el turno:
+   dice «Hola, por favor ubíquese mirando a la luz…» y **la luz parpadea**. Si quien se acerca ya es
+   una persona autorizada y se la reconoce enseguida, la saluda por su nombre («Hola Ana, gire…») y
+   salta este paso.
+2. **Colocarse.** Cuando la cara está quieta y bien visible durante medio segundo, la luz se queda
+   **fija** y la voz pide girar la cabeza a la **izquierda o a la derecha** (lo elige al azar cada
+   vez).
+3. **Girar.** El giro se cuenta cuando la voz termina de hablar, desde donde tenía la cabeza en ese
+   momento: hay que girar al menos 15° más hacia el lado pedido. Quedarse quieto no cuenta.
+4. **Mirar de frente.** «Ahora mire de frente.» Con la cabeza de frente, FaceWatch debe reconocer a
+   la **misma** persona autorizada en 3 de las últimas 5 imágenes, con parecido y prueba de vida por
+   encima de los umbrales.
+5. **Resultado.** Si todo cuadra: «Hola Ana, acceso permitido», la luz se apaga y se envía el evento
+   `access.granted`. Si no: «No le he reconocido. Acceso denegado.» y `access.denied`.
+
+**«Acérquese un poco, por favor.»** Se dice una sola vez por turno si la cara se ve demasiado
+pequeña durante 2 segundos al colocarse, o si de frente pasan 4 segundos sin dar el acceso. En el
+segundo caso, además, el plazo de «mirar de frente» pasa de 10 a 15 segundos.
+
+**Plazos.** Colocarse: 20 s. Girar: 10 s desde que termina la instrucción. Mirar de frente: 10 s
+(15 si pidió acercarse). Si se pasa uno, el turno termina como denegado.
+
+Motivos de denegación (campo `access.reason` del webhook):
+
+| `reason` | Qué pasó |
+|---|---|
+| `timeout_position` | No llegó a colocarse a tiempo |
+| `timeout_turn` | No giró a tiempo |
+| `timeout_front` | De frente no se vio una cara apta a tiempo |
+| `wrong_side` | Giró al lado contrario |
+| `two_faces` | Apareció una segunda cara |
+| `face_lost` | La cara desapareció (más de 2 s) |
+| `not_authorized` | Es una persona registrada, pero no autorizada |
+| `not_recognized` | Se vio de frente, pero sin parecido o prueba de vida suficientes |
+
+### Después del turno hay una pausa
+
+Al terminar un turno, permitido o denegado, FaceWatch **no empieza otro enseguida**. Espera como
+mínimo 30 segundos y, además, a que lleve 5 segundos sin ver a nadie. Si alguien se queda delante,
+la pausa acaba a los 2 minutos como máximo. **Quedarse parado delante del teléfono tras un turno no
+hace nada hasta que acabe la pausa:** hay que alejarse un momento y volver.
+
+### La luz
+
+- **Cámara trasera:** la luz es la **linterna**.
+- **Cámara frontal:** la luz es la **pantalla de vigilancia**, que se pone en blanco con el brillo
+  al máximo. Si la pantalla no está delante (apagada, bloqueada o con otra app), FaceWatch la trae
+  al frente. Para eso necesita el permiso **«Mostrar sobre otras apps»** y, en Xiaomi/MIUI, también
+  **«Mostrar ventanas emergentes mientras se ejecuta en segundo plano»** y **«Mostrar en pantalla de
+  bloqueo»** (Ajustes → Aplicaciones → FaceWatch → Otros permisos). **MIUI los quita en cada
+  actualización:** revísalos después de actualizar. Sin ellos, el turno sigue pero sin luz.
+- Durante un turno la linterna está retenida: `/torch` responde 409 con `"held":true,"reason":"access_turn"`.
+- FaceWatch **sólo usa luz visible** (no infrarrojo): de noche depende de la linterna o de la pantalla.
+- Con el teléfono en horizontal y la cámara frontal a un lado, la persona debe mirar al **puntito
+  de la cámara**, no al centro de la pantalla; si no, la cara se ve «de perfil».
+- Deja activada la **Orientación automática** (Ajustes → Cámara). Si eliges una orientación a mano, se
+  desactiva, y si luego giras el teléfono la imagen sale al revés y no reconoce a nadie.
+
+### Pedir un turno desde fuera
+
+Aunque nadie esté a la vista, se puede empezar un turno con una orden (ver sección 4):
+
+```
+POST http://IP:8080/control      Authorization: Bearer CÓDIGO
+{"cmd":"access_start"}
+```
+
+Responde **200** si empieza y **409** si el control de acceso no está activado, el teléfono no está
+vigilando o ya hay un turno en curso. (Durante la pausa posterior a un turno sí se acepta.) Ejemplo
+en Home Assistant: un sensor de movimiento (PIR) junto a la puerta que despierta la cámara:
+
+```yaml
+rest_command:
+  facewatch_entrada_acceso:
+    url: "http://{{ states('input_text.facewatch_ip_entrada') }}:8080/control"
+    method: post
+    headers:
+      Authorization: !secret facewatch_entrada_bearer      # "Bearer CÓDIGO"
+      Content-Type: application/json
+    payload: '{"cmd": "access_start"}'
+```
+
+```yaml
+- alias: "Puerta: empezar el control de acceso al detectar movimiento"
+  mode: single
+  triggers:
+    - trigger: state
+      entity_id: binary_sensor.pir_puerta
+      to: "on"
+  actions:
+    - action: rest_command.facewatch_entrada_acceso
+```
+
+Si el turno ya está en marcha (porque la cámara vio antes a la persona) la orden da 409 y no pasa
+nada: es normal.
+
+### Qué protege y qué no
+
+> **Límite honesto.** Girar la cabeza y la prueba de vida detienen una **foto impresa** y una
+> **foto en una pantalla**. **No** detienen un vídeo de buena calidad de la persona, una máscara
+> 3D ni a alguien muy parecido. No lo uses como única protección de una puerta: ver la
+> [sección 7](#7-ejemplo-una-cerradura-electrónica-con-un-microcontrolador).
+
+Los requisitos: voz local en español instalada en el teléfono y el modelo de prueba de vida.
+
+---
+
+## 4. Ver y controlar el teléfono desde la red
 
 En **Ajustes → Vídeo en la red de casa** está la IP del teléfono, el **código de acceso** y
 **Copiar un enlace**:
@@ -97,6 +239,14 @@ En **Ajustes → Vídeo en la red de casa** está la IP del teléfono, el **cód
 |---|---|
 | Navegador | `http://IP:8080/?token=CÓDIGO` |
 | VLC, grabador, Home Assistant | `rtsp://fw:CÓDIGO@IP:8554/live` (activar **Vídeo RTSP**) |
+
+**El enlace de los avisos de Telegram** abre la cámara directamente, sin Home Assistant y sin escribir
+nada. Sirve **una hora** y **sólo deja ver**: no lleva el código de acceso y con él no se pueden dar
+órdenes. Funciona en casa o con la VPN, y con el teléfono vigilando.
+
+Pasada la hora, esa misma dirección pide el código. En el teléfono de la cámara, usa **Copiar un
+enlace** y pega el enlace en la página: el navegador lo recuerda y no vuelve a pedirlo. Si generas un
+código nuevo, dejan de valer los enlaces anteriores y habrá que pegarlo otra vez.
 
 Con el mismo código, en el puerto 8080, el teléfono acepta órdenes (cabecera
 `Authorization: Bearer CÓDIGO`):
@@ -108,17 +258,18 @@ Con el mismo código, en el puerto 8080, el teléfono acepta órdenes (cabecera
 | `POST /control` `{"cmd":"alarm_stop"}` | La calla |
 | `POST /control` `{"cmd":"camera","front":true}` | Cambia a la cámara frontal (`false`, trasera) |
 | `POST /control` `{"cmd":"restart_camera"}` | Reabre la cámara sin cortar el vídeo |
-| `POST /control` `{"cmd":"update"}` | Busca una versión nueva ahora |
+| `POST /control` `{"cmd":"update"}` | Busca una versión nueva ahora (409 si la variante no se actualiza sola o no hay dirección) |
+| `POST /control` `{"cmd":"access_start"}` | Empieza un turno de [control de acceso](#3-control-de-acceso) (200; 409 si no está activado o ya hay turno) |
 | `GET /torch` · `POST /torch` `{"on":true,"seconds":300}` | Linterna (sólo cámara trasera; 0 = fija) |
 
 Con la vigilancia parada el teléfono no responde.
 
 > El vídeo y las órdenes **no van cifrados**. No abras puertos del router hacia el teléfono: para
-> llegar desde fuera usa una VPN (sección 4).
+> llegar desde fuera usa una VPN (sección 5).
 
 ---
 
-## 4. Un teléfono en otro lugar, conectado por VPN
+## 5. Un teléfono en otro lugar, conectado por VPN
 
 ### El problema
 
@@ -207,7 +358,7 @@ Comprueba desde el PC de casa que responde: `ping 10.8.0.4`.
 
 ### Paso 3: FaceWatch en el teléfono remoto
 
-En **Avisos → Ajustes avanzados → Webhook**:
+En **Ajustes → Webhook**:
 
 | Campo | Valor |
 |---|---|
@@ -226,6 +377,11 @@ dirección **por la que llegó** (aquí, `10.8.0.4`), y si cambia, el teléfono 
 al momento y la repite en cada latido.
 
 ### Paso 4: Home Assistant
+
+> **Con el complemento FaceWatch no hace falta nada de este paso** salvo, si lo quieres, el aviso del
+> punto 4: el teléfono se añade solo al panel y Home Assistant sigue su dirección. Está en la
+> [guía de Home Assistant](HOME-ASSISTANT.md#5-añadir-un-teléfono-que-está-en-otro-lugar). Lo que
+> sigue es la forma manual, sin complemento.
 
 1. Un `input_text` que guarde la IP del teléfono, con la de la VPN como valor inicial:
 
@@ -257,7 +413,7 @@ al momento y la repite en cada latido.
 3. La cámara (integración **Generic Camera** o go2rtc) con
    `rtsp://fw:CÓDIGO@{{ states('input_text.facewatch_ip_campo') }}:8554/live`, transporte **TCP**.
    Las órdenes (`rest_command`, alarma, linterna) usan la misma plantilla. Hay un ejemplo completo
-   en la [sección 7](#7-ejemplo-una-alarma-que-salta-con-presencia).
+   en la [sección 8](#8-ejemplo-una-alarma-que-salta-con-presencia).
 
 4. Un aviso si el teléfono deja de dar señales (por ejemplo, se fue la luz allí):
 
@@ -292,7 +448,7 @@ al momento y la repite en cada latido.
 
 ---
 
-## 5. Webhooks: qué son y para qué sirven
+## 6. Webhooks: qué son y para qué sirven
 
 ### La idea
 
@@ -327,6 +483,8 @@ mándalo a Home Assistant (o Node-RED) y reparte desde ahí.
 | `device.power` | Cargador conectado o desconectado |
 | `device.thermal` | Cambió el estado térmico (`moderate`, `severe`…) |
 | `device.network` | Cambió la IP del teléfono |
+| `access.granted` | Control de acceso: la persona autorizada pasó el giro de cabeza (con `access.side`, `access.turn_deg`, `access.duration_ms`) |
+| `access.denied` | Control de acceso: el turno terminó sin abrir (`access.reason`, y `person` si se reconoció a alguien) |
 | `device.test` | El botón «Probar webhook» |
 
 ### Cómo es un aviso
@@ -350,6 +508,10 @@ mándalo a Home Assistant (o Node-RED) y reparte desde ahí.
 
 - `face.unknown` y `person.detected` no llevan `person` ni `match`, sino
   `"presence": {"score": 0.72, "liveness": null, "liveness_checked": false}`.
+- `access.granted` lleva `person` y `match` (sin `margin`) y un bloque
+  `"access": {"challenge": "head_turn", "side": "left", "turn_deg": 24.5, "duration_ms": 9100}`.
+  `access.denied` lleva sólo `"access": {"challenge": "head_turn", "duration_ms": 12000, "reason": "timeout_turn"}`
+  y `person` si llegó a reconocer a alguien. Ver [sección 3](#3-control-de-acceso).
 - Los `device.*` llevan `reason` y un bloque `status` (vigilando, tiempo encendido, fps,
   temperatura, batería, personas cargadas…).
 - `liveness_checked: false` significa que **no se comprobó** que la cara fuera real. Cualquier
@@ -366,7 +528,7 @@ Cabeceras:
 
 ### Seguridad del webhook
 
-- **Secreto para firmar** (Avisos → Ajustes avanzados → «Generar secreto»): con él, el receptor
+- **Secreto para firmar** (Ajustes → Webhook → Más opciones → «Generar secreto»): con él, el receptor
   puede comprobar que el mensaje viene de tu teléfono y no lo ha cambiado nadie. La clave HMAC es
   el texto del secreto tal cual (los 64 caracteres hexadecimales en UTF-8, no los bytes que
   representan).
@@ -382,10 +544,18 @@ Cabeceras:
 
 ---
 
-## 6. Ejemplo: una cerradura electrónica con un microcontrolador
+## 7. Ejemplo: una cerradura electrónica con un microcontrolador
 
-**Objetivo:** cuando FaceWatch reconoce a alguien de la familia en la puerta, un ESP32 activa un relé
-que abre una cerradura eléctrica (un pestillo o *cerradero* eléctrico de 12 V).
+**Objetivo:** cuando una persona autorizada pasa el [control de acceso](#3-control-de-acceso) de
+FaceWatch (voz, luz y giro de cabeza), un ESP32 activa un relé que abre una cerradura eléctrica (un
+pestillo o *cerradero* eléctrico de 12 V). **Para abrir la puerta se usa el evento `access.granted`,
+no `person.recognized`:** el primero exige girar la cabeza y es una orden con caducidad; el segundo
+sólo dice que alguien se vio.
+
+> **`access.granted` caduca a los 15 segundos.** FaceWatch no lo manda si han pasado más de 15 s
+> desde que ocurrió (`occurred_at`), lo reintenta como mucho **una vez** y sólo si falló la conexión.
+> Aun así, el receptor debe comprobarlo él mismo (abajo) y no abrir con avisos viejos. Lleva la misma
+> firma HMAC que los demás eventos.
 
 > **⚠️ Antes de nada.** El reconocimiento facial puede equivocarse, y la prueba de vida no detiene
 > una máscara buena ni un vídeo de calidad. Una cerradura que se abre **sólo** con la cara es más
@@ -394,6 +564,8 @@ que abre una cerradura eléctrica (un pestillo o *cerradero* eléctrico de 12 V)
 >   única protección de la casa;
 > - exige `liveness_checked: true`, vida alta (≥ 0,90) y similitud por encima de tu umbral con
 >   margen;
+> - rechaza los avisos con más de ~15 s de antigüedad y los `event_id` repetidos;
+> - recuerda que girar la cabeza no detiene un vídeo de calidad ni una máscara (sección 3);
 > - limita las horas y a las personas que pueden abrir;
 > - pon un **pulsador o llave mecánica** para abrir siempre, y elige un pestillo que quede
 >   **cerrado** si se va la luz (*fail-secure*);
@@ -415,7 +587,7 @@ que abre una cerradura eléctrica (un pestillo o *cerradero* eléctrico de 12 V)
 
 ### Opción A (recomendada): FaceWatch → Home Assistant → ESP32 con ESPHome
 
-Home Assistant recibe el aviso, aplica las condiciones y manda al ESP32 que abra. Así también ves
+Home Assistant recibe el `access.granted`, aplica las condiciones y manda al ESP32 que abra. Así también ves
 quién abrió en el historial, puedes desactivarlo con un interruptor y el resto de avisos siguen
 llegando a Home Assistant.
 
@@ -477,7 +649,8 @@ input_boolean:
     - condition: template
       value_template: >-
         {% set j = trigger.json %}
-        {{ j.type == 'person.recognized'
+        {{ j.type == 'access.granted'
+           and (now() - as_datetime(j.occurred_at)).total_seconds() < 15
            and j.device.name == 'Entrada'
            and j.person.label in ['Ana', 'Luis', 'Marta']
            and j.match.liveness_checked
@@ -491,7 +664,8 @@ input_boolean:
         message: "Puerta abierta para {{ trigger.json.person.label }} (similitud {{ trigger.json.match.similarity }})."
 ```
 
-Puedes tener varias automatizaciones con el **mismo** `webhook_id`: Home Assistant las dispara
+La condición de `occurred_at` evita abrir con un aviso viejo; el `mode: single` y el propio
+`switch` de 3 s evitan abrir dos veces seguidas. Puedes tener varias automatizaciones con el **mismo** `webhook_id`: Home Assistant las dispara
 todas, y cada una filtra lo suyo.
 
 ### Opción B: FaceWatch → ESP32 directamente (sin Home Assistant)
@@ -572,9 +746,10 @@ void recibir() {
   if (!igualesSinFiltrarTiempo(firma, "sha256=" + hmacHex(ts + "." + cuerpo))) {
     server.send(401, "text/plain", "firma incorrecta"); return;
   }
-  // 2. Hora: no es un mensaje viejo repetido (máx. 5 min de diferencia).
+  // 2. Hora: no es un mensaje viejo repetido. Una orden de abrir caduca a los 15 s
+  //    (el sello de tiempo es el del envío; FaceWatch ya no envía pasados 15 s del acceso).
   long ahora = time(nullptr);
-  if (ahora < 1700000000 || labs(ahora - ts.toInt()) > 300) {
+  if (ahora < 1700000000 || labs(ahora - ts.toInt()) > 15) {
     server.send(401, "text/plain", "hora fuera de rango"); return;
   }
   JsonDocument j;
@@ -584,7 +759,7 @@ void recibir() {
   if (yaVisto(j["event_id"].as<String>())) { server.send(200, "text/plain", "repetido"); return; }
 
   // 4. Las condiciones para abrir.
-  bool abre = j["type"] == "person.recognized"
+  bool abre = j["type"] == "access.granted"
            && permitido(j["person"]["label"] | "")
            && (j["match"]["liveness_checked"] | false)
            && (j["match"]["liveness"] | 0.0) >= 0.90
@@ -612,12 +787,12 @@ void loop() { server.handleClient(); }
 ```
 
 Para probarlo, **sin** conectar todavía el pestillo: en FaceWatch, «Probar webhook» debe dar 200
-(el ESP32 responde «ignorado», porque es un `device.test`). Si da 401, el secreto no coincide o el
-ESP32 aún no tiene la hora.
+(el ESP32 responde «ignorado», porque es un `device.test`). Si da 401, el secreto no coincide, el
+ESP32 aún no tiene la hora o el reloj del ESP32 y el del teléfono difieren más de 15 s.
 
 ---
 
-## 7. Ejemplo: una alarma que salta con presencia
+## 8. Ejemplo: una alarma que salta con presencia
 
 **Objetivo:** cuando no hay nadie en casa («alarma armada»), si FaceWatch ve una **cara
 desconocida** o a una **persona sin cara**, que suene una sirena, que el teléfono pite y encienda
@@ -626,7 +801,7 @@ familia, la alarma se desarma sola.
 
 ### En FaceWatch
 
-**Avisos → Qué avisar:** activa «Persona reconocida», «Cara no reconocida» y «Persona sin cara».
+**Ajustes → Avisos → Qué avisar:** activa «Persona reconocida», «Cara no reconocida» y «Persona sin cara».
 El mínimo entre avisos de cada tipo (120 s por defecto) evita una avalancha.
 
 ### En Home Assistant
@@ -661,7 +836,7 @@ rest_command:
 ```
 
 La sirena puede ser cualquier cosa que Home Assistant controle: un enchufe inteligente, una sirena
-Zigbee o Z-Wave, u otro ESP32 con un relé y un zumbador (como en la sección 6). Aquí se llama
+Zigbee o Z-Wave, u otro ESP32 con un relé y un zumbador (como en la sección 7). Aquí se llama
 `switch.sirena`.
 
 ```yaml
@@ -732,7 +907,7 @@ Ideas para completarla:
 
 ---
 
-## 8. Otras automatizaciones
+## 9. Otras automatizaciones
 
 | Evento | Idea |
 |---|---|
@@ -742,12 +917,12 @@ Ideas para completarla:
 | `person.detected` de noche | Encender los focos del jardín 5 minutos |
 | `device.power` (`power_disconnected`) | Aviso: se ha ido la luz o han desenchufado el teléfono |
 | `device.thermal` (`severe`) | Encender un ventilador con un enchufe inteligente; avisar para mover el teléfono del sol |
-| `device.heartbeat` que no llega | Avisar de que el teléfono dejó de vigilar (ejemplo en la sección 4) |
+| `device.heartbeat` que no llega | Avisar de que el teléfono dejó de vigilar (ejemplo en la sección 5) |
 | Cualquier aviso de personas | Apuntarlo en una hoja de cálculo o un registro (n8n, Node-RED) |
 
 ---
 
-## 9. Problemas frecuentes
+## 10. Problemas frecuentes
 
 **«Probar webhook» falla:**
 - *No encuentra `NOMBRE.local`:* el ordenador no responde a mDNS en esa red. En Windows, la red
@@ -768,8 +943,30 @@ de su IP en Herramientas para desarrolladores → Estados: debe ser la de la VPN
 el PC, `ping` a esa dirección. FaceWatch debe estar vigilando: sin vigilancia no sirve vídeo.
 
 **Se dispara la cerradura o la alarma cuando no debe:** sube el umbral de similitud o el de vida,
-vuelve a registrar a la persona con la luz del lugar, y revisa con «Mostrar caras en el vídeo» los
+vuelve a registrar a la persona con la luz del lugar, y revisa con «Mostrar caras en el vídeo» (Ajustes → Avanzado) los
 valores reales que salen en esa puerta.
 
-**Dejó de vigilar:** Ajustes → Estado del sistema muestra el motivo de la última parada y qué
+**El control de acceso no se deja encender:** el texto en rojo de la página Control de acceso dice qué falta.
+Casi siempre es la **voz local en español**: descárgala en Ajustes de Android → Texto a voz (o instala
+un motor de voz como sherpa-onnx) y vuelve a abrir la pantalla.
+
+**La pantalla se pone en blanco y se apaga enseguida, o la luz no sale (cámara frontal):** faltan los
+permisos para traer FaceWatch al frente: «Mostrar sobre otras apps» y, en Xiaomi/MIUI, «Mostrar
+ventanas emergentes mientras se ejecuta en segundo plano» y «Mostrar en pantalla de bloqueo»
+(Ajustes → Aplicaciones → FaceWatch → Otros permisos). MIUI los quita en cada actualización.
+
+**No reconoce a la persona al girar, o dice que no la ve:** con la cámara frontal en horizontal, que
+mire al puntito de la cámara y no a la pantalla; revisa que la **Orientación automática** siga activa
+(si la imagen sale al revés, nadie se reconoce) y que haya luz.
+
+**Se queda parado delante y no pasa nada:** es la pausa tras el turno anterior (mínimo 30 s y 5 s sin
+nadie delante; 2 minutos como máximo). Aléjate un momento y vuelve.
+
+**`access_start` responde 409:** el control de acceso no está activado, la vigilancia está parada o
+ya hay un turno en marcha.
+
+**La cerradura no abre aunque dice «acceso permitido»:** mira que el receptor no rechace por
+antigüedad (más de 15 s), por firma o por un `event_id` repetido; sin webhook el acceso no avisa a nadie.
+
+**Dejó de vigilar:** Ajustes → Avanzado → Estado del sistema muestra el motivo de la última parada y qué
 permiso falta.
