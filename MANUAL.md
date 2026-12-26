@@ -253,7 +253,7 @@ Con el mismo código, en el puerto 8080, el teléfono acepta órdenes (cabecera
 
 | Petición | Qué hace |
 |---|---|
-| `GET /info` | Versión, cámara, si vigila, batería, si carga, alarma sonando |
+| `GET /info` | Versión, cámara, si vigila, batería, si carga, alarma sonando, temperatura y rendimiento |
 | `POST /control` `{"cmd":"alarm","seconds":60}` | Hace sonar la alarma del teléfono (1–300 s) |
 | `POST /control` `{"cmd":"alarm_stop"}` | La calla |
 | `POST /control` `{"cmd":"camera","front":true}` | Cambia a la cámara frontal (`false`, trasera) |

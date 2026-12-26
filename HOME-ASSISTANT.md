@@ -157,6 +157,10 @@ Cada teléfono tiene un bloque con la imagen, sus datos y sus botones.
 |---|---|
 | Vigilando | «Sí»: está funcionando. «No»: está parado, apagado o fuera de la red |
 | Batería / Cargando | Cuánta carga tiene y si está enchufado |
+| Temperatura | La de la batería del teléfono |
+| Calor | Lo que dice Android: normal, templado, caliente… |
+| Rendimiento | 100 % = a tope. Si baja, FaceWatch se está frenando para no calentarse |
+| Imágenes por segundo | Lo fluido que puede ir el vídeo ahora mismo |
 | Cámara delantera | «Sí»: usa la de la pantalla. «No»: usa la trasera |
 | Versión | La versión de FaceWatch que tiene |
 
