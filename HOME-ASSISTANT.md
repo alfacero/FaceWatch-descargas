@@ -169,6 +169,7 @@ flecha de arriba vuelve al panel:
 |---|---|
 | Datos | Abre la página con los datos del teléfono |
 | Linterna | La enciende o la apaga |
+| Zoom | Acerca la imagen para mirar un momento, sin cortar el vídeo. Vuelve solo a 1× a los 2 minutos. Mientras tanto sólo vigila lo que se ve. Necesita la app con zoom |
 | Sonido ambiente | Enciende o apaga el micrófono. Se oye en el vídeo del panel. Al recargar la página, toca en cualquier sitio: el navegador no deja sonar nada antes |
 | Trasera / Delantera | Cambia de cámara |
 | Alarma | Hace sonar el teléfono 30 segundos; otro toque lo calla |

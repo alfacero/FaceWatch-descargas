@@ -262,6 +262,7 @@ Con el mismo código, en el puerto 8080, el teléfono acepta órdenes (cabecera
 | `POST /control` `{"cmd":"camera","front":true}` | Cambia a la cámara frontal (`false`, trasera) |
 | `POST /control` `{"cmd":"restart_camera"}` | Reabre la cámara sin cortar el vídeo |
 | `POST /control` `{"cmd":"update"}` | Busca una versión nueva ahora (409 si la variante no se actualiza sola o no hay dirección) |
+| `POST /control` `{"cmd":"zoom","ratio":2.5}` | Acerca la imagen, de 1 a 4 (o hasta donde llegue la cámara), sin cortar el vídeo. Vuelve sola a 1 a los 2 minutos del último cambio, al reabrirse la cámara y al empezar un turno de acceso. Mientras tanto sólo se vigila lo que se ve (409 sin cámara, sin zoom o durante un turno) |
 | `POST /control` `{"cmd":"access_start"}` | Empieza un turno de [control de acceso](#3-control-de-acceso) (200; 409 si no está activado o ya hay turno) |
 | `GET /torch` · `POST /torch` `{"on":true,"seconds":300}` | Linterna (sólo cámara trasera; 0 = fija) |
 
