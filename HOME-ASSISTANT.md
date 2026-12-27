@@ -239,7 +239,8 @@ Para una cara desconocida, cambia `person.recognized` por `face.unknown` y quita
 En Home Assistant: **Configuración → Dispositivos y servicios → FaceWatch**, menú **⋮** del teléfono.
 
 - **Cambiarle el nombre:** ⋮ → Renombrar. Después recarga el panel.
-- **Quitarlo:** ⋮ → Eliminar. Para que no vuelva a preguntar, responde «No» en el teléfono.
+- **Quitarlo:** en el panel FaceWatch, **Datos** → **Borrar este teléfono** (borra al primer toque, también si
+  el teléfono ya no contesta). O bien, aquí mismo, ⋮ → Eliminar. Para que no vuelva a preguntar, responde «No» en el teléfono.
 
 **Si cambia la dirección o el código del teléfono, no hagas nada:** él mismo avisa a Home Assistant.
 
