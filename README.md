@@ -64,6 +64,8 @@ permisos, temperatura, batería y red, y dice qué falta.
 1. Mira de frente a la cámara (3 capturas).
 2. Gira la cabeza hacia un lado (2) y luego hacia el otro (2).
 
+El teléfono te lo va diciendo en voz alta; si no tiene voz instalada, lo escribe en la pantalla.
+
 Consejos:
 - Regístralas con la misma cámara y la misma luz del lugar donde va a vigilar.
 - Mientras registras, la vigilancia se pausa y vuelve sola al terminar.

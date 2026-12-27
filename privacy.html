@@ -16,7 +16,7 @@ a{color:#0b57d0;overflow-wrap:anywhere}
 <body>
 <main>
 <h1>FaceWatch privacy policy</h1>
-<p>Last updated: 2026-12-23</p>
+<p>Last updated: 2026-12-27</p>
 <p>FaceWatch turns an Android phone into a camera that recognizes the faces of people you register. This policy explains what the app processes, what it stores, what can leave the phone and for how long data is kept. It explains in more detail the privacy notice shown inside the app before you register the first face. You can read that notice again in the app under Settings → Privacy.</p>
 <p>FaceWatch is published by Pablo Harguindey. Contact: <a href="mailto:facewatch.reuse525@aleeas.com">facewatch.reuse525@aleeas.com</a>.</p>
 <h2>Summary</h2>
@@ -50,9 +50,9 @@ a{color:#0b57d0;overflow-wrap:anywhere}
 <h2>No analytics, no ads, no telemetry</h2>
 <p>FaceWatch has no analytics, no ads, no crash reporting service and does not send usage data. The telemetry of the libraries it uses is disabled:</p>
 <ul><li><strong>ONNX Runtime:</strong> its telemetry starter is removed from the app, and the app turns its telemetry off in code.</li><li><strong>MediaPipe:</strong> the component that would upload its usage statistics is removed from the app, so these statistics are never stored or sent.</li></ul>
-<p>FaceWatch does not request the microphone permission and does not record audio.</p>
+<p>The microphone is off by default. The app asks for the microphone permission together with the camera; you can refuse it and everything else works. If you turn on &quot;Ambient sound&quot;, the app adds the sound to the live video on your home network, only while someone is watching. The phone does not store it, and FaceWatch does not send it to the developer.</p>
 <h2>Permissions</h2>
-<ul><li><strong>Camera:</strong> to see and recognize faces.</li><li><strong>Notifications:</strong> to show that monitoring is running and to alert you of problems.</li><li><strong>Internet, network state and Wi-Fi state, local network:</strong> to serve the video on your home network, sync with your phones and send the Telegram and webhook alerts you configure.</li><li><strong>Foreground service (camera):</strong> to keep monitoring while the screen is off.</li><li><strong>Run at startup, keep awake, ignore battery optimizations:</strong> so that monitoring keeps running for days and you are told when it stopped.</li><li><strong>Display over other apps:</strong> only to bring the monitoring screen back after a restart or update, and to light up the screen for the front camera during access control.</li></ul>
+<ul><li><strong>Camera:</strong> to see and recognize faces.</li><li><strong>Microphone (optional):</strong> only for &quot;Ambient sound&quot; in the live video.</li><li><strong>Notifications:</strong> to show that monitoring is running and to alert you of problems.</li><li><strong>Internet, network state and Wi-Fi state, local network:</strong> to serve the video on your home network, sync with your phones and send the Telegram and webhook alerts you configure.</li><li><strong>Foreground service (camera, microphone):</strong> to keep monitoring while the screen is off.</li><li><strong>Run at startup, keep awake, ignore battery optimizations:</strong> so that monitoring keeps running for days and you are told when it stopped.</li><li><strong>Display over other apps:</strong> only to bring the monitoring screen back after a restart or update, and to light up the screen for the front camera during access control.</li></ul>
 <h2>Children</h2>
 <p>FaceWatch is not designed for children and is intended for adults.</p>
 <h2>Changes to this policy</h2>

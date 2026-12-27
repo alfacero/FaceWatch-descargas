@@ -151,7 +151,8 @@ hace el teléfono.
 
 ## 7. Usar el panel
 
-Cada teléfono tiene un bloque con la imagen, sus datos y sus botones.
+Cada teléfono tiene un bloque con la imagen y sus botones. El botón **Datos** abre esta información, y la
+flecha de arriba vuelve al panel:
 
 | Dato | Qué significa |
 |---|---|
@@ -166,21 +167,25 @@ Cada teléfono tiene un bloque con la imagen, sus datos y sus botones.
 
 | Botón | Qué hace |
 |---|---|
-| Linterna | La enciende 5 minutos |
-| Linterna fija | La enciende hasta que la apagues |
+| Datos | Abre la página con los datos del teléfono |
+| Linterna | La enciende o la apaga |
+| Sonido ambiente | Enciende o apaga el micrófono. Se oye en el vídeo del panel. Al recargar la página, toca en cualquier sitio: el navegador no deja sonar nada antes |
 | Trasera / Delantera | Cambia de cámara |
-| Alarma / Parar alarma | Hace sonar el teléfono 30 segundos / lo calla |
+| Alarma | Hace sonar el teléfono 30 segundos; otro toque lo calla |
 | Actualizar | Busca una versión nueva. No sirve en la versión de Google Play |
 | Reiniciar cámara | Cierra y abre la cámara si se quedó sin imagen |
 
+- Debajo de Linterna, Sonido ambiente y Alarma se ve si están encendidos o apagados.
 - La linterna sólo funciona con la cámara **trasera**.
+- El sonido necesita el permiso del micrófono, que el teléfono pide al iniciar la vigilancia. Si dijiste
+  que no: **Ajustes → Vídeo en la red de casa → Sonido ambiente**. Los clips se graban sin sonido.
 - **La vigilancia sólo se puede iniciar en el teléfono.** Android no deja encender la cámara a distancia.
 
 ---
 
 ## 8. Grabar clips
 
-1. En el bloque del teléfono, enciende **Grabar clips**. Viene apagado.
+1. En el bloque del teléfono, pulsa **Datos** y enciende **Grabar clips**. Viene apagado.
 2. Cada vez que ese teléfono avise de una persona, Home Assistant graba **30 segundos**.
 3. Los vídeos están en **Medios → facewatch**, en una carpeta por teléfono.
 

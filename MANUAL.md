@@ -62,7 +62,9 @@ Qué puede avisar:
 ### Registrar bien a una persona
 
 **Personas → Registrar persona:** mirar de frente (3 capturas) y girar la cabeza a un lado (2) y al
-otro (2). El giro es parte de la prueba de vida: una foto no cambia de ángulo.
+otro (2). El giro es parte de la prueba de vida: una foto no cambia de ángulo. El teléfono da las
+instrucciones en voz alta (la voz y el volumen son los del control de acceso); sin voz instalada, las
+escribe en la pantalla.
 
 - Regístrala **con el teléfono ya colocado** donde va a vigilar y con esa luz.
 - Se rechaza si hay dos caras, si la cara cambia a mitad o si se parece demasiado a alguien ya
@@ -253,9 +255,10 @@ Con el mismo código, en el puerto 8080, el teléfono acepta órdenes (cabecera
 
 | Petición | Qué hace |
 |---|---|
-| `GET /info` | Versión, cámara, si vigila, batería, si carga, alarma sonando, temperatura y rendimiento |
+| `GET /info` | Versión, cámara, si vigila, batería, si carga, alarma sonando, sonido ambiente, temperatura y rendimiento |
 | `POST /control` `{"cmd":"alarm","seconds":60}` | Hace sonar la alarma del teléfono (1–300 s) |
 | `POST /control` `{"cmd":"alarm_stop"}` | La calla |
+| `POST /control` `{"cmd":"sound","on":true}` | Sonido ambiente en el vídeo RTSP (`false`, apagado; 409 si falta el permiso del micrófono) |
 | `POST /control` `{"cmd":"camera","front":true}` | Cambia a la cámara frontal (`false`, trasera) |
 | `POST /control` `{"cmd":"restart_camera"}` | Reabre la cámara sin cortar el vídeo |
 | `POST /control` `{"cmd":"update"}` | Busca una versión nueva ahora (409 si la variante no se actualiza sola o no hay dirección) |
