@@ -50,7 +50,7 @@ Qué puede avisar:
   **Personas**, **Historial** (reconocimientos de 30 días), **Modo vigilancia** (pantalla negra con
   brillo mínimo; al tocarla aparecen los botones) y **Ajustes**.
 - **Personas:** registrar (hasta 10), dar de baja, exportar e importar un archivo cifrado y la
-  sincronización por Wi-Fi entre teléfonos.
+  sincronización por Wi-Fi entre teléfonos, que también les pasa la configuración de Telegram.
 - **Ajustes:** una lista de temas; cada uno dice cómo está configurado y abre su página.
   - **Alertas:** Avisos (qué avisar y el nombre de la cámara), Telegram, Webhook (en **Más
     opciones**: secreto, latido y Home Assistant), Control de acceso, Voz (en **Lo que dice**: las
@@ -175,7 +175,8 @@ hace nada hasta que acabe la pausa:** hay que alejarse un momento y volver.
   al frente. Para eso necesita el permiso **«Mostrar sobre otras apps»** y, en Xiaomi/MIUI, también
   **«Mostrar ventanas emergentes mientras se ejecuta en segundo plano»** y **«Mostrar en pantalla de
   bloqueo»** (Ajustes → Aplicaciones → FaceWatch → Otros permisos). **MIUI los quita en cada
-  actualización:** revísalos después de actualizar. Sin ellos, el turno sigue pero sin luz.
+  actualización:** revísalos después de actualizar. Con cualquier Android hay que darlos otra vez si
+  se reinstala la app. Sin ellos, el turno sigue pero sin luz.
 - Durante un turno la linterna está retenida: `/torch` responde 409 con `"held":true,"reason":"access_turn"`.
 - FaceWatch **sólo usa luz visible** (no infrarrojo): de noche depende de la linterna o de la pantalla.
 - Con el teléfono en horizontal y la cámara frontal a un lado, la persona debe mirar al **puntito
@@ -438,8 +439,9 @@ al momento y la repite en cada latido.
 
 ### Lo que cambia con un teléfono remoto
 
-- **Personas:** la sincronización por Wi-Fi sólo funciona dentro de la misma Wi-Fi. Para llevar las
-  personas al teléfono remoto usa **Personas → Archivo cifrado** (un `.fwp` con contraseña).
+- **Personas y Telegram:** la sincronización por Wi-Fi sólo funciona dentro de la misma Wi-Fi. Para llevar las
+  personas al teléfono remoto usa **Personas → Archivo cifrado** (un `.fwp` con contraseña);
+  Telegram no va en ese archivo y se configura allí a mano.
 - **Vídeo:** a 1280 px son unos 2 Mbps de subida desde el lugar remoto. Lo normal es que go2rtc o
   Home Assistant sólo lo pidan cuando alguien mira o graba; para mirar a menudo, comprueba que la
   conexión de allí lo aguanta.

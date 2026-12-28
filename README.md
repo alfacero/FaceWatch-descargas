@@ -70,7 +70,7 @@ Consejos:
 - Regístralas con la misma cámara y la misma luz del lugar donde va a vigilar.
 - Mientras registras, la vigilancia se pausa y vuelve sola al terminar.
 - Para compartir las personas con otro teléfono: **Personas → Sincronización por Wi-Fi** (la misma
-  contraseña en los dos) o **Personas → Archivo cifrado**.
+  contraseña en los dos) o **Personas → Archivo cifrado**. Por Wi-Fi se copia también Telegram.
 
 ## 4. Recibir avisos
 
@@ -84,6 +84,12 @@ En **Ajustes → Avisos** eliges **qué** avisar (persona reconocida, cara desco
 3. En FaceWatch, **Ajustes → Telegram**: pega el token y pulsa **Vincular con mi chat**. Si te dice
    que le escribas al bot, hazlo y vuelve a pulsarlo.
 4. Pulsa **Enviar prueba a Telegram**.
+
+**Con varios teléfonos basta hacerlo en uno.** Si comparten las personas por Wi-Fi (la misma contraseña
+en **Personas → Sincronización por Wi-Fi**), los demás reciben Telegram solos y cifrado, en un minuto
+más o menos y con la vigilancia en marcha en los dos. Gana el cambio más reciente, y **Desvincular
+Telegram** vale sólo en ese teléfono. Todo teléfono con esa contraseña recibe el token, que da control
+del bot.
 
 La foto del momento pasa por los servidores de Telegram. Si no lo quieres, desactiva «Enviar la
 foto del momento» y sólo llegará el texto.
@@ -116,7 +122,7 @@ dejarlo listo:
    «Personas autorizadas» quién puede entrar. En **Ajustes → Voz** eliges la voz, la velocidad y el
    volumen, y pulsas «Probar la voz».
 3. **Con la cámara frontal** la luz es la pantalla, que se pone en blanco. Para que se encienda
-   aunque esté apagada o bloqueada hacen falta permisos: en **Ajustes de Android → Aplicaciones →
+   aunque esté apagada o bloqueada hacen falta permisos (al reinstalar la app hay que volver a darlos): en **Ajustes de Android → Aplicaciones →
    FaceWatch → Otros permisos** activa **«Mostrar sobre otras apps»** y, en Xiaomi/MIUI, también
    **«Mostrar ventanas emergentes mientras se ejecuta en segundo plano»** y **«Mostrar en pantalla de
    bloqueo»**. Con la cámara trasera la luz es la linterna y no hace falta nada.
